@@ -1,0 +1,14 @@
+[project]
+name = "epidemic-dashboard"
+version = "0.1.0"
+description = "香港疫情实时监控大屏"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+]
+
+[tool.uv]
+dev-dependencies = []
