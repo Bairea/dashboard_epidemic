@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香港疫情实时监控大屏</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <header>
+        <h1>香港疫情实时监控大屏</h1>
+        <span id="update-time"></span>
+    </header>
+
+    <main>
+        <section class="stats-cards">
+            <div class="card">
+                <h3>累计确诊</h3>
+                <p id="total-confirmed" class="number">-</p>
+            </div>
+            <div class="card">
+                <h3>现存确诊</h3>
+                <p id="total-active" class="number">-</p>
+            </div>
+            <div class="card">
+                <h3>累计康复</h3>
+                <p id="total-recovered" class="number">-</p>
+            </div>
+            <div class="card">
+                <h3>累计死亡</h3>
+                <p id="total-deaths" class="number">-</p>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <div class="chart-container" id="chart-region">
+                <div class="chart"></div>
+            </div>
+            <div class="chart-container" id="chart-active">
+                <div class="chart"></div>
+            </div>
+            <div class="chart-container wide" id="chart-daily">
+                <div class="chart"></div>
+            </div>
+            <div class="chart-container wide" id="chart-overview">
+                <div class="chart"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
