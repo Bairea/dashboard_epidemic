@@ -7,7 +7,6 @@ app = FastAPI(title="香港疫情监控大屏", version="1.0.0")
 
 app.include_router(api_router)
 
-STATIC_PATH = Path(__file__).parent / "static"
 TEMPLATE_PATH = Path(__file__).parent / "templates"
 
 @app.get("/", response_class=HTMLResponse)

@@ -1,5 +1,4 @@
-from fastapi import APIRouter, Query
-from typing import Optional
+from fastapi import APIRouter
 from core.data_loader import get_dashboard_data, load_data, get_region_summary, get_daily_trend
 import pandas as pd
 
@@ -14,7 +13,8 @@ def dashboard():
 def regions():
     """获取各地区对比数据（用于柱状图）"""
     df = load_data()
-    latest = df.groupby("地区名称").last().reset_index()
+    df_sorted = df.sort_values("报告日期")
+    latest = df_sorted.groupby("地区名称").last().reset_index()
     return {
         "regions": latest["地区名称"].tolist(),
         "confirmed": latest["累计确诊"].tolist(),
