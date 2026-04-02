@@ -13,7 +13,9 @@ def load_data() -> pd.DataFrame:
 
 def get_region_summary(df: pd.DataFrame) -> list[RegionSummary]:
     """获取各地区最新汇总"""
-    latest = df.groupby("地区名称").last().reset_index()
+    # Sort by date to ensure .last() returns the latest
+    df_sorted = df.sort_values("报告日期")
+    latest = df_sorted.groupby("地区名称").last().reset_index()
     return [
         RegionSummary(
             region=row["地区名称"],
